@@ -313,7 +313,7 @@ const starURL='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA8CAYAAAAzF3k
 <script>
 const shell=document.getElementById('shell')
 shell.replaceWith(shell.content)
-function layoutPhone(){let z=Math.min((innerWidth-(innerWidth<=760?0:24))/402,(innerHeight-(innerWidth<=760?0:52))/874,1.2);document.getElementById('wrap').style.cssText='width:'+402*z+'px;height:'+874*z+'px';document.getElementById('phone').style.transform='scale('+z+')'}layoutPhone();document.getElementById('page').append(mainArt);mainArt.style.width='402px';
+function layoutPhone(){const {clientWidth:w,clientHeight:h}=document.documentElement;let z=Math.min((w-(w<=760?0:24))/402,(h-(w<=760?0:52))/874,1.2);document.getElementById('wrap').style.cssText='width:'+402*z+'px;height:'+874*z+'px';document.getElementById('phone').style.transform='scale('+z+')'}layoutPhone();document.getElementById('page').append(mainArt);mainArt.style.width='402px';
 
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),btn=(t,a,c='')=>'<button class="'+c+'" onclick="event.stopPropagation();'+a+'">'+t+'</button>',row=(html,c='')=>'<div class="row '+c+'">'+html+'</div>',box=s=>'<div class=box>'+s+'</div>',songs=['Ocean Waves','Moon Lullaby','Cotton Cloud','Little Stars','Cotton Cloud','Sleepy River'],dur=[5,10,15,20,25,30];
 function size(){layoutPhone()}onresize=size
